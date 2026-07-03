@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.teach.mapper.TeachProjectInfoMapper">
+
+    <resultMap type="com.ruoyi.teach.domain.entity.TeachProjectInfo" id="TeachProjectInfoResult">
+        <id property="id" column="Id"/>
+        <result property="prjName" column="PrjName"/>
+        <result property="prjCode" column="PrjCode"/>
+        <result property="prjType" column="PrjType"/>
+        <result property="prjStatus" column="PrjStatus"/>
+        <result property="prjDesc" column="PrjDesc"/>
+        <result property="startDate" column="StartDate"/>
+        <result property="endDate" column="EndDate"/>
+        <result property="manager" column="Manager"/>
+        <result property="money" column="Money"/>
+        <result property="remark" column="Remark"/>
+        <result property="createBy" column="CreateBy"/>
+        <result property="updateBy" column="UpdateBy"/>
+        <result property="createTime" column="CreateTime"/>
+        <result property="updateTime" column="UpdateTime"/>
+        <result property="deleteTime" column="DeleteTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        Id, PrjName, PrjCode, PrjType, PrjStatus, PrjDesc,
+        StartDate, EndDate, Manager, Money, Remark,
+        CreateBy, UpdateBy, CreateTime, UpdateTime, DeleteTime
+    </sql>
+
+    <select id="findByConditions" resultMap="TeachProjectInfoResult">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM project_info
+        <where>
+            <if test="prjName != null and prjName != ''">
+                <bind name="prjNamePattern" value="'%' + prjName + '%'" />
+                AND PrjName LIKE #{prjNamePattern}
+            </if>
+            <if test="prjCode != null and prjCode != ''">
+                <bind name="prjCodePattern" value="'%' + prjCode + '%'" />
+                AND PrjCode LIKE #{prjCodePattern}
+            </if>
+            <if test="prjType != null">
+                AND PrjType = #{prjType}
+            </if>
+            <if test="prjStatus != null and prjStatus != ''">
+                AND PrjStatus = #{prjStatus}
+            </if>
+            <if test="manager != null and manager != ''">
+                <bind name="managerPattern" value="'%' + manager + '%'" />
+                AND Manager LIKE #{managerPattern}
+            </if>
+        </where>
+        ORDER BY Id DESC
+    </select>
+
+    <select id="findById" resultMap="TeachProjectInfoResult">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM project_info
+        WHERE Id = #{id}
+    </select>
+
+    <insert id="addProjectInfo" parameterType="com.ruoyi.teach.domain.entity.TeachProjectInfo">
+        INSERT INTO project_info (
+            PrjName,
+            PrjCode,
+            PrjType,
+            PrjStatus,
+            PrjDesc,
+            StartDate,
+            EndDate,
+            Manager,
+            Money,
+            Remark,
+            CreateBy,
+            UpdateBy,
+            CreateTime,
+            UpdateTime
+        ) VALUES (
+            #{prjName},
+            #{prjCode},
+            #{prjType},
+            #{prjStatus},
+            #{prjDesc},
+            #{startDate},
+            #{endDate},
+            #{manager},
+            #{money},
+            #{remark},
+            #{createBy},
+            #{updateBy},
+            NOW(),
+            NOW()
+        )
+    </insert>
+
+    <update id="updateProjectInfo" parameterType="com.ruoyi.teach.domain.entity.TeachProjectInfo">
+        UPDATE project_info
+        <set>
+            <if test="prjName != null">PrjName = #{prjName},</if>
+            <if test="prjCode != null">PrjCode = #{prjCode},</if>
+            <if test="prjType != null">PrjType = #{prjType},</if>
+            <if test="prjStatus != null">PrjStatus = #{prjStatus},</if>
+            <if test="prjDesc != null">PrjDesc = #{prjDesc},</if>
+            <if test="startDate != null">StartDate = #{startDate},</if>
+            <if test="endDate != null">EndDate = #{endDate},</if>
+            <if test="manager != null">Manager = #{manager},</if>
+            <if test="money != null">Money = #{money},</if>
+            <if test="remark != null">Remark = #{remark},</if>
+            <if test="updateBy != null">UpdateBy = #{updateBy},</if>
+            UpdateTime = NOW()
+        </set>
+        WHERE Id = #{id}
+    </update>
+
+    <delete id="deleteProjectInfo">
+        DELETE FROM project_info
+        WHERE Id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>
